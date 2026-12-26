@@ -1,17 +1,51 @@
-Local LLM inference on a workstation and a DGX Spark. Measurements in [rig-log](https://github.com/midagedev/rig-log).
+Hi. These are tools I made and maintain, mostly on my own. If one breaks or confuses you, please open an issue in its repository.
 
-**Merged upstream**
+### [battle](https://github.com/midagedev/battle)
 
-- ik_llama.cpp: DeepSeek-V4.1 support ([#2455](https://github.com/ikawrakow/ik_llama.cpp/pull/2455)), `/v1/systemone` endpoint ([#2592](https://github.com/ikawrakow/ik_llama.cpp/pull/2592)); fixes [#2591](https://github.com/ikawrakow/ik_llama.cpp/pull/2591), [#2562](https://github.com/ikawrakow/ik_llama.cpp/pull/2562), [#2554](https://github.com/ikawrakow/ik_llama.cpp/pull/2554), [#2546](https://github.com/ikawrakow/ik_llama.cpp/pull/2546), [#2528](https://github.com/ikawrakow/ik_llama.cpp/pull/2528), [#2527](https://github.com/ikawrakow/ik_llama.cpp/pull/2527), [#2522](https://github.com/ikawrakow/ik_llama.cpp/pull/2522), [#2520](https://github.com/ikawrakow/ik_llama.cpp/pull/2520), [#2513](https://github.com/ikawrakow/ik_llama.cpp/pull/2513), [#2511](https://github.com/ikawrakow/ik_llama.cpp/pull/2511), [#2508](https://github.com/ikawrakow/ik_llama.cpp/pull/2508), [#2501](https://github.com/ikawrakow/ik_llama.cpp/pull/2501), [#2493](https://github.com/ikawrakow/ik_llama.cpp/pull/2493), [#2444](https://github.com/ikawrakow/ik_llama.cpp/pull/2444), [#2443](https://github.com/ikawrakow/ik_llama.cpp/pull/2443), [#2436](https://github.com/ikawrakow/ik_llama.cpp/pull/2436)
-- cuda-rust: [#1591](https://github.com/NVIDIA/cuda-rust/pull/1591), [#1530](https://github.com/NVIDIA/cuda-rust/pull/1530), [#1346](https://github.com/NVIDIA/cuda-rust/pull/1346), [#1329](https://github.com/NVIDIA/cuda-rust/pull/1329), [#1321](https://github.com/NVIDIA/cuda-rust/pull/1321), [#1314](https://github.com/NVIDIA/cuda-rust/pull/1314)
-- llama.cpp: [#29008](https://github.com/ggml-org/llama.cpp/pull/29008)
-- Strata: [#1700](https://github.com/Niko1221/Strata/commit/e85567b61781f4d1788be761c92c5d373ccb53d3), [#1664](https://github.com/Niko1221/Strata/commit/5804094b2f1c0a16ec148fd12cf37c70acec7773), [#1663](https://github.com/Niko1221/Strata/commit/1f6958c13b3778f2f70aecda2d83c4306bfe915c), [#1004](https://github.com/Niko1221/Strata/commit/f69ce694e12c57cdf21f66377b939002bc3406f3)
-- exllamav3: [#376](https://github.com/turboderp-org/exllamav3/pull/376)
-- tabbyAPI: [#478](https://github.com/theroyallab/tabbyAPI/pull/478)
-- wails: [#6000](https://github.com/wailsapp/wails/pull/6000), [#6006](https://github.com/wailsapp/wails/pull/6006)
+Runs several coding agents side by side, each in a real terminal, and shows which one is waiting for you. No telemetry and no account. It is new, and so far it has only been used on macOS 27.
 
-**Projects**
+`brew install --cask midagedev/tap/battle` · macOS 15 or later, Apple silicon
 
-- [bloomery](https://github.com/midagedev/bloomery): inference engine, Rust + CUDA
-- [toktape](https://github.com/midagedev/toktape): recorder for local LLM serving runs
-- [gadak](https://github.com/midagedev/gadak): Jira and Confluence in one local SQLite file
+### [tongs](https://github.com/midagedev/tongs)
+
+A small coding agent for the terminal. It works with a model server on your own machine or any OpenAI-compatible API. By default it asks before it changes a file or runs a command.
+
+`brew install midagedev/tap/tongs` · macOS or Linux
+
+### [bloomery](https://github.com/midagedev/bloomery)
+
+Runs large language models on your own computer, including some that don't fit in the GPU's memory. It works with clients made for `llama-server`, the OpenAI API or the Anthropic API.
+
+`brew install midagedev/tap/bloomery` · macOS 26.2 or later, Apple silicon; [Linux and Windows with an NVIDIA GPU](https://github.com/midagedev/bloomery#install) too
+
+### [gadak](https://github.com/midagedev/gadak)
+
+Keeps a copy of your Jira and Confluence in one SQLite file on your computer, so you can search it offline and query it with SQL. No telemetry and no gadak account. You can look around in the [browser demo](https://gadak.dev/demo/) before installing anything.
+
+`brew install --cask midagedev/tap/gadak` · macOS; [Windows and Linux](https://github.com/midagedev/gadak#install) too
+
+### [Mwoyeo](https://github.com/midagedev/mwoyeo/blob/main/README.en.md)
+
+Translates part of your screen in place. You put a lens over a chat, subtitles or a page, and the text under it changes to your language. Translation runs on your Mac unless you add a cloud engine yourself.
+
+`brew install midagedev/tap/mwoyeo` · macOS 26 or later, Apple silicon
+
+### Smaller things
+
+**Coding agents**
+
+- [tarae](https://github.com/midagedev/tarae): start an agent in a real terminal, send it a prompt, and know when its turn is over
+- [pumasi](https://github.com/midagedev/pumasi): run an agent's builds and tests on another machine you own
+- [cc-trans](https://github.com/midagedev/cc-trans): use Claude Code in your own language while it works in English
+
+**For developers**
+
+- [yeoul](https://github.com/midagedev/yeoul): a terminal emulator to embed in web, Swift, Flutter, Android and Go apps ([try it](https://yeoul.midagedev.com))
+- [jongodb](https://github.com/midagedev/jongodb): an in-memory, MongoDB-compatible backend for Spring integration tests
+- [toktape](https://github.com/midagedev/toktape): records a run of your local LLM server and sums it up on one card
+
+**For fun**
+
+- [Seoul Miniature](https://github.com/midagedev/seoul-miniature): Gyeongbokgung and Yeouido as living pixel art, laid out from real map data ([open it](https://midagedev.github.io/seoul-miniature/))
+
+I also contribute to other projects, with changes merged in [ik_llama.cpp](https://github.com/ikawrakow/ik_llama.cpp/pulls?q=is%3Apr+author%3Amidagedev+is%3Amerged), [llama.cpp](https://github.com/ggml-org/llama.cpp/pulls?q=is%3Apr+author%3Amidagedev+is%3Amerged), [cuda-rust](https://github.com/NVIDIA/cuda-rust/pulls?q=is%3Apr+author%3Amidagedev+is%3Amerged), [Strata](https://github.com/Niko1221/Strata/commits?author=midagedev), [ExLlamaV3](https://github.com/turboderp-org/exllamav3/pulls?q=is%3Apr+author%3Amidagedev+is%3Amerged), [tabbyAPI](https://github.com/theroyallab/tabbyAPI/pulls?q=is%3Apr+author%3Amidagedev+is%3Amerged) and [Wails](https://github.com/wailsapp/wails/pulls?q=is%3Apr+author%3Amidagedev+is%3Amerged). Measurements from my machines are in [rig-log](https://github.com/midagedev/rig-log) (in Korean).
